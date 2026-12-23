@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality review: Branch Merchandising</title>
+  <style>
+    :root{color-scheme:light;--ink:#14263a;--muted:#4d6172;--line:#d6e1e9;--bg:#f6f9fb;--accent:#0b5f8a;--nav:#10263f;--red:#b3001b;--amber:#7a4b00;--amber-bg:#fff4dc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent)}button,input,select{font:inherit;color:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    [hidden]{display:none!important}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:2}
+    .bar{background:var(--nav);color:#fff}
+    .bar-in,main{max-width:1240px;margin:0 auto;padding:0 24px}
+    .bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:56px}
+    .bar strong{font-size:16px}
+    .bar nav{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+    .bar a{color:#d7e5f0;text-decoration:none;padding:8px 12px;border-radius:6px}
+    .bar a:hover,.bar a[aria-current]{background:#27466a;color:#fff}
+    .bar :focus-visible{outline-color:#9fd3f5}
+    main{padding-top:20px;padding-bottom:64px}
+    h1{font-size:24px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}h3{font-size:14px;margin:0 0 6px}
+    p{margin:0 0 8px}.meta{color:var(--muted);font-size:13px}
+    .lead{font-size:16px;margin:12px 0 4px}
+    .gap{border-left:4px solid #d08a00;background:var(--amber-bg);padding:10px 14px;margin:12px 0 20px}
+    .notice{border:1px solid #d08a00;background:var(--amber-bg);padding:10px 14px;margin:0 0 16px}
+    .tabs,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+    .tab,.btn,.tools input,.tools select{min-height:38px;border:1px solid #8298a9;border-radius:6px;background:#fff;padding:6px 12px;max-width:100%}
+    .tab,.btn{cursor:pointer;font-weight:600}.tab[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#fff}
+    .tools input{flex:1 1 200px;min-width:0}
+    table{border-collapse:collapse;width:100%;background:#fff}
+    th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:400}
+    thead th{font-size:13px;font-weight:600;color:var(--muted)}
+    .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;position:relative}
+    .wrap table{min-width:560px}
+    .bugs{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+    .bugs table{table-layout:fixed}.bugs th:nth-child(1){width:60px}.bugs th:nth-child(2){width:88px}.bugs th:nth-child(3){width:92px}.bugs th:nth-child(5){width:210px}.bugs th:nth-child(6){width:215px}
+    .bug-open{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--accent);cursor:pointer;overflow-wrap:anywhere}
+    .bug-open:hover{text-decoration:underline}.bug-open::before{content:"\25B8";display:inline-block;width:16px}
+    .bug-open[aria-expanded=true]::before{content:"\25BE"}
+    .sev{white-space:nowrap}.sev-high,.sev-critical{color:var(--red);font-weight:700}
+    .tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600;background:#e8eff4}
+    .tag.fail{background:#fde8ea;color:var(--red)}
+    tr.found{background:var(--amber-bg)}
+    .tests table{min-width:980px}.tests tbody th{white-space:nowrap}
+    .tag.warn{background:var(--amber-bg);color:var(--amber)}
+    .detail>td{background:#fbfdfe;padding:16px 20px 20px}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}
+    .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0 12px}
+    .steps{padding-left:22px;margin:0 0 12px}.steps li{margin-bottom:7px;overflow-wrap:anywhere}
+    pre{background:var(--nav);color:#eef5fb;padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+    .sign{border-left:4px solid #8298a9;padding:2px 0 2px 12px;margin:0 0 10px}
+    figure{margin:0}figure img{display:block;max-width:100%;height:auto;border:1px solid #8298a9;border-radius:4px}
+    figcaption{margin-top:8px}figcaption strong{display:block;font-size:15px}
+    details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+    details>div,details>dl,details>ul{margin-top:10px}
+    dl.facts{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:6px 16px;margin:10px 0 0}
+    dl.facts dt{color:var(--muted)}dl.facts dd{margin:0;overflow-wrap:anywhere}
+    ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:6px}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+    .track{height:8px;background:#e8eff4;border-radius:4px;min-width:140px;position:relative}
+    .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+    @media(max-width:800px){
+      .bar-in,main{padding-left:14px;padding-right:14px}.bar-in{padding-top:10px;padding-bottom:6px}.bar nav{flex:1 0 100%;order:3}.bar nav a{padding:8px 10px}#mode-link{margin-left:auto;padding-right:0}.cols,.three,.pair{grid-template-columns:minmax(0,1fr)}
+      .bugs thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+      .bugs table,.bugs tbody,.bugs tr,.bugs td,.bugs th{display:block}.bugs th:nth-child(n){width:auto}
+      .bugs tr{border-bottom:1px solid var(--line);padding:10px 14px}.bugs tr.detail{padding:0}
+      .bugs tr:not(.detail)>*{border:0;padding:2px 8px 2px 0}.bugs tr:not(.detail)>:not(th){display:inline-block}
+      .detail>td{padding:14px;border:0}dl.facts{grid-template-columns:minmax(0,1fr);gap:0}dl.facts dd{margin-bottom:8px}
+    }
+    @media print{.bar,.tools,.tabs,.skip{display:none}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in"><strong>Quality review</strong>
+  <nav aria-label="Views"><a id="nav-bugs" href="#bugs">Bugs</a><a id="nav-tests" href="#tests">Test cases</a><a id="nav-coverage" href="#coverage">Coverage and next steps</a><a id="nav-about" href="#about">About this data</a></nav>
+  <a id="mode-link" href="?mode=demo">View fictional demo</a></div></header>
+<main id="main" tabindex="-1">
+  <div id="demo-notice" class="notice" role="status" hidden><strong>Fictional demo.</strong> Every record and export here is invented.</div>
+
+  <section id="view-bugs" aria-labelledby="bugs-title">
+    <h1 id="bugs-title">Branch Merchandising quality review</h1>
+    <p class="meta" id="freshness"></p>
+    <div id="summary"></div>
+    <div class="tabs" role="group" aria-label="Which findings to show"><button class="tab" type="button" id="tab-defects" aria-pressed="true"></button><button class="tab" type="button" id="tab-open" aria-pressed="false"></button><button class="tab" type="button" id="tab-rejected" aria-pressed="false"></button></div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search" aria-label="Search findings">
+      <select id="severity-filter" aria-label="Severity"><option value="">All severities</option></select>
+      <select id="category-filter" aria-label="Type"><option value="">All types</option></select>
+      <select id="feature-filter" aria-label="Screen"><option value="">All screens</option></select>
+      <select id="sort" aria-label="Sort by"><option value="triage">Proposed order</option><option value="severity">Severity</option><option value="feature">Screen</option><option value="ref">Number</option></select>
+      <button class="btn" id="export-csv" type="button">Export CSV</button><button class="btn" id="export-json" type="button">Export JSON</button>
+    </div>
+    <p class="meta" id="result-count" aria-live="polite"></p>
+    <div class="bugs"><table><thead><tr><th scope="col">No.</th><th scope="col">Proposed priority</th><th scope="col">Severity</th><th scope="col">What is wrong</th><th scope="col">Screen</th><th scope="col" id="last-column">Written steps rechecked?</th></tr></thead><tbody id="findings-body"></tbody></table></div>
+  </section>
+
+  <section id="view-tests" aria-labelledby="tests-title" hidden>
+    <h1 id="tests-title">Test cases</h1>
+    <p class="meta">Everything we tried or planned, with the values used. Failed tests link to their bug.</p>
+    <p class="lead" id="tests-summary"></p>
+    <div class="tools">
+      <input id="test-search" type="search" placeholder="Search" aria-label="Search test cases">
+      <select id="test-result" aria-label="Result"><option value="">All results</option></select>
+      <select id="test-layer" aria-label="Type of test"><option value="">All types</option></select>
+      <select id="test-area" aria-label="Screen tested"><option value="">All screens</option></select>
+      <button class="btn" id="export-tests" type="button">Export CSV</button>
+    </div>
+    <p class="meta" id="test-count" aria-live="polite"></p>
+    <div id="tests-content" class="tests"></div>
+  </section>
+
+  <section id="view-coverage" aria-labelledby="coverage-title" hidden>
+    <h1 id="coverage-title">Coverage and next steps</h1>
+    <div class="pair"><div><h2>Risks</h2><div id="risks-list"></div></div><div><h2>What we need next</h2><div id="actions-list"></div></div></div>
+    <h2>Test results by type</h2><div id="checks-content"></div>
+    <h2>User journeys</h2><div id="journeys-content"></div>
+    <h2>Page speed</h2><div id="performance-content"></div>
+  </section>
+
+  <section id="view-about" aria-labelledby="about-title" hidden>
+    <h1 id="about-title">About this data</h1>
+    <p>AI agents found, reviewed and re-tested these findings. "Confirmed" means a separate AI reviewer upheld the defect. It does not mean a person has checked it.</p>
+    <h2>Limitations</h2><div id="limitations-list"></div>
+    <h2>Details</h2>
+    <details><summary>All measures and how they are counted</summary><div id="measures-content"></div></details>
+    <details><summary>Test runs</summary><div id="executions-list"></div></details>
+    <details><summary>Agents used</summary><div id="ledger-content"></div></details>
+    <details><summary>Decisions</summary><div id="decisions-content"></div></details>
+    <details><summary>Simulated user viewpoints</summary><div id="personas-content"></div></details>
+    <details><summary>Activity</summary><div id="activity-list"></div></details>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="demo-data.js"></script>
+<script src="metrics.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const lib = window.QE_METRICS;
+  const demo = new URLSearchParams(window.location.search).get("mode") === "demo";
+  const source = demo ? window.QE_DEMO_DATA : window.QE_DATA;
+  const raw = source && typeof source === "object" ? source : {};
+  const list = key => Array.isArray(raw[key]) ? raw[key] : [];
+  const records = key => list(key).filter(r => r && typeof r === "object" && !Array.isArray(r));
+  const text = v => v === undefined || v === null || v === "" ? "Not recorded" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  const esc = v => text(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const none = "<p class=\"meta\">No data recorded.</p>";
+  const metrics = lib.compute(raw);
+  const findings = records("findings");
+  const meta = raw.meta && typeof raw.meta === "object" ? raw.meta : {};
+
+  const stamp = (v, zone) => { const d = new Date(v); return typeof v === "string" && !Number.isNaN(d.getTime()) ? new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:zone}).format(d) : null; };
+  const utc = v => { const s = stamp(v, "UTC"); return s ? s + " UTC" : "Not recorded"; };
+  const bullets = items => items.length ? `<ul class="plain">${items.map(i => `<li>${i}</li>`).join("")}</ul>` : none;
+  const facts = pairs => `<dl class="facts">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const table = (label, heads, rows) => `<div class="wrap" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead><tr>${heads.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  if (demo) { $("demo-notice").hidden = false; $("mode-link").textContent = "View actual data"; $("mode-link").href = "./index.html"; }
+
+  // ---- Bugs ----
+  const isDefect = f => f.status === "Confirmed defect";
+  const groups = {defects: isDefect, open: f => !isDefect(f) && !lib.isNoise(f), rejected: lib.isNoise};
+  const of = name => findings.filter(groups[name]);
+  let group = "defects";
+
+  $("freshness").innerHTML = `Version ${esc(meta.appVersion)} · ${esc(meta.environment)} · Last tested <time datetime="${esc(meta.lastTestedAt)}">${esc(utc(meta.lastTestedAt))}</time> · Page updated ${esc(utc(raw.generatedAt))}. If the application shows a different version, recheck these findings.`;
+
+  const defects = of("defects");
+  const tally = (key, value) => defects.filter(f => f[key] === value).length;
+  const levels = ["Critical", "High", "Medium", "Low"].map(s => [s, tally("severity", s)]).filter(([, n]) => n).map(([s, n]) => `${n} ${s}`).join(", ");
+  const part = pairs => pairs.filter(([n]) => n).map(([n, label]) => `${n} ${label}`).join(", ");
+  const steps1 = part([[tally("reproCheck", "Reproduced from steps"), "reproduced by a second agent"], [tally("reproCheck", "Could not complete"), "not finished"], [tally("reproCheck", "Not attempted"), "not yet tried"], [tally("reproCheck", "Not reproduced from steps"), "to retry after a correction"]]);
+  const people = part([[tally("humanCheck", "Bug seen"), "seen by a person"], [tally("humanCheck", "Works correctly"), "disputed by a person"], [tally("humanCheck", "Not checked"), "not yet checked by a person"]]);
+  const trust = defects.length ? `Written steps: ${steps1}. Human check: ${people}.` : "";
+  $("summary").innerHTML = !findings.length ? none :
+    `<p class="lead"><strong>${defects.length} defects upheld by AI review</strong>${levels ? ": " + esc(levels) : ""}</p>${trust ? `<p class="meta">${esc(trust)}</p>` : ""}${list("risks").length ? `<p class="gap"><strong>Biggest gap:</strong> ${esc(list("risks")[0])}</p>` : ""}`;
+
+  function localLink(value) {
+    if (typeof value !== "string") return null;
+    if (demo && value.startsWith("data:image/svg+xml,")) return value;
+    const parts = value.split("/"), slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, file = /^[A-Za-z0-9_](?:[A-Za-z0-9._ -]*[A-Za-z0-9_-])?$/;
+    return parts.length >= 4 && parts[0] === "evidence" && slug.test(parts[1]) && slug.test(parts[2]) && parts.slice(3).every(p => file.test(p)) ? "../" + parts.map(encodeURIComponent).join("/") : null;
+  }
+  const open = (value, label) => { const href = localLink(value); return href && !href.startsWith("data:") ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : ""; };
+  const sentence = v => { const s = text(v).trim(); return esc(/[.!?]$/.test(s) ? s : s + "."); };
+
+  const steps = {"Reproduced from steps":"Yes", "Could not complete":"Not finished", "Not reproduced from steps":"Retry: step corrected", "Not attempted":"Not yet"};
+  function certainty(f) {
+    if (!isDefect(f)) return esc(f.status);
+    const person = {"Works correctly":["warn", "Disputed by a person"], "Bug seen":["", "Seen by a person"], "Unsure":["warn", "Person unsure"]}[f.humanCheck];
+    return `${esc(steps[f.reproCheck] || f.reproCheck)}${person ? ` <span class="tag ${person[0]}">${person[1]}</span>` : ""}`;
+  }
+
+  // Console commands are shown as code with a copy button; addresses become links.
+  const step = s => /^(\[\.\.\.document|document\.)/.test(s) ? `<li>Paste this line:<pre>${esc(s)}</pre><button class="btn" type="button" data-copy="${esc(s)}">Copy line</button></li>`
+    : `<li>${esc(s).replace(/https:\/\/[^\s<,;]+[^\s<,;.]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`)}</li>`;
+
+  function picture(f) {
+    const src = localLink(f.closeUp) || localLink(f.screenshot);
+    if (!src) return `<h3>Evidence</h3><p class="meta">No picture. ${open(f.evidenceFile, "Open the evidence file")}</p>`;
+    return `<figure><img src="${esc(src)}" loading="lazy" alt="${esc("Screenshot. Red box: " + text(f.location))}"><figcaption><strong>${esc(f.caption || f.title)}</strong>${f.pictureNote ? `<p>${esc(f.pictureNote)}</p>` : ""}<p class="meta">Where: ${sentence(f.location)} Captured ${esc(utc(f.evidenceCapturedAt))}, version ${esc(f.appVersion)}. ${open(f.screenshot, "Open the full screenshot")} ${open(f.evidenceFile, "Open the evidence file")}</p></figcaption></figure>`;
+  }
+
+  function detail(f) {
+    const disputed = f.humanCheck === "Works correctly";
+    return `${disputed ? `<p class="notice"><strong>Disputed.</strong> A person saw this working on ${esc(utc(f.humanCheckedAt))}. ${sentence(f.reviewDecision)} Please repeat it together.</p>` : ""}
+      ${groups.rejected(f) ? `<p class="notice"><strong>Why it was rejected:</strong> ${f.duplicateOf ? "Duplicate of " + esc(f.duplicateOf) + ". " : ""}${sentence(f.reviewDecision)}</p>` : ""}
+      <div class="cols"><div><h3>Reproduce it</h3>
+      ${/^These steps/.test(f.preconditions) ? `<p class="notice"><strong>Before you start:</strong> ${esc(f.preconditions)}</p>` : ""}
+      <ol class="steps">${(Array.isArray(f.steps) ? f.steps : []).map(step).join("")}</ol>
+      ${f.bugSign ? `<p class="sign"><strong>${isDefect(f) ? "The bug" : "The issue"} is there if:</strong> ${esc(f.bugSign)}</p><p class="sign"><strong>It works correctly if:</strong> ${esc(f.correctSign)}</p>` : ""}</div>
+      <div>${picture(f)}</div></div>
+      <div class="three"><div><h3>Should happen</h3>${esc(f.expected)}</div><div><h3>Actually happens</h3>${esc(f.actual)}</div><div><h3>Why it matters</h3>${esc(f.businessImpact)}</div></div>
+      <details><summary>Checks, standards and dates</summary>${facts([
+        ["Found by test", records("checks").filter(c => (c.refs || []).includes(f.ref)).map(c => `<a href="#${esc(c.id)}">${esc(c.id)}</a> ${esc(c.check)}`).join("<br>") || "None"],
+        ["AI review", esc(f.reviewDecision)],
+        ["Steps tested by an agent", `${esc(f.reproCheck)}${f.reproNotes ? ". " + sentence(f.reproNotes) : ""}`],
+        ["Checked by a person", `${esc(f.humanCheck)}${f.humanCheckedAt ? ", " + esc(utc(f.humanCheckedAt)) : ""}`],
+        ["Last checked", `${esc(f.lastCheckResult)}, ${esc(utc(f.lastCheckedAt))}, version ${esc(f.appVersion)}`],
+        ["First seen", esc(utc(f.observedAt))],
+        ["Severity reason", esc(f.severityJustification)],
+        ["Expected because", esc(f.expectedSource)],
+        ["Standard", esc(f.standardReference || "None cited")],
+        ["Classification", `${esc(f.category)}; ISO/IEC 25010: ${esc(f.qualityCharacteristic)}; IEEE 1044: ${esc(f.defectType)}`],
+        ["Automated test", f.regressionTest ? esc(f.regressionTest) + " (written, never run)" : "None"],
+        ["Full ID", esc(f.id)]])}</details>`;
+  }
+
+  const selected = () => lib.filterFindings(of(group), {search:$("search").value, severity:$("severity-filter").value, category:$("category-filter").value, feature:$("feature-filter").value, sort:$("sort").value || "triage"});
+  function render() {
+    const rows = selected(), total = of(group).length;
+    for (const [name, label] of [["defects", "Defects"], ["open", "Questions and improvements"], ["rejected", "Rejected as noise"]]) {
+      $("tab-" + name).textContent = `${label} (${of(name).length})`; $("tab-" + name).ariaPressed = String(name === group);
+    }
+    $("last-column").textContent = group === "defects" ? "Written steps rechecked?" : "Type";
+    $("result-count").textContent = rows.length === total ? `${total} shown. Select one for steps and a picture. The owner can change the proposed priorities.` : `${rows.length} of ${total} shown.`;
+    $("findings-body").innerHTML = rows.map((f, i) => `<tr id="${esc(f.ref || f.id)}"><td>${esc(f.ref || "-")}</td><td>${esc(f.priority === "Unassessed" ? "-" : f.priority)}</td><td class="sev sev-${esc(f.severity).toLowerCase()}">${esc(f.severity === "Unassessed" ? "-" : f.severity)}</td><th scope="row"><button class="bug-open" type="button" aria-expanded="false" aria-controls="detail-${i}">${esc(f.title)}</button></th><td>${esc(f.feature)}</td><td>${certainty(f)}</td></tr><tr class="detail" id="detail-${i}" hidden><td colspan="6">${detail(f)}</td></tr>`).join("") ||
+      `<tr><td colspan="6">${total ? "No findings match." : "No data recorded."}</td></tr>`;
+  }
+  const toggle = (button, show) => { button.setAttribute("aria-expanded", String(show)); $(button.getAttribute("aria-controls")).hidden = !show; };
+  $("findings-body").addEventListener("click", e => {
+    const button = e.target.closest(".bug-open"), copy = e.target.closest("[data-copy]");
+    if (button) toggle(button, button.getAttribute("aria-expanded") !== "true");
+    if (copy) {
+      const done = ok => { copy.textContent = ok ? "Copied" : "Select the line and press Ctrl+C"; };
+      navigator.clipboard ? navigator.clipboard.writeText(copy.dataset.copy).then(() => done(true), () => done(false)) : done(false);
+    }
+  });
+  for (const [id, key] of [["severity-filter", "severity"], ["category-filter", "category"], ["feature-filter", "feature"]]) {
+    const order = v => (lib.severityOrder.indexOf(v.toLowerCase()) + 1 || 9) + v;
+    [...new Set(findings.map(f => f[key]).filter(Boolean).map(String))].sort((a, b) => order(a).localeCompare(order(b))).forEach(v => { const o = document.createElement("option"); o.value = o.textContent = v; $(id).appendChild(o); });
+  }
+  for (const id of ["search", "severity-filter", "category-filter", "feature-filter", "sort"]) $(id).addEventListener(id === "search" ? "input" : "change", render);
+  for (const name of Object.keys(groups)) $("tab-" + name).addEventListener("click", () => { group = name; render(); });
+  function download(name, content, type) {
+    const link = document.createElement("a"), url = URL.createObjectURL(new Blob([content], {type}));
+    link.href = url; link.download = (demo ? "fictional-demo-" : "") + name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  $("export-csv").addEventListener("click", () => download("findings.csv", lib.toCsv(selected()), "text/csv;charset=utf-8"));
+  $("export-json").addEventListener("click", () => download("findings.json", JSON.stringify(selected(), null, 2), "application/json"));
+  render();
+
+  // ---- Test cases ----
+  const checks = records("checks"), results = ["Passed", "Failed", "Inconclusive", "Not run"];
+  const refLink = ref => { const f = findings.find(x => x.ref === ref); return `<a href="#${esc(ref)}">${esc(ref)}</a>${f && isDefect(f) ? " " + esc(f.severity) : ""}`; };
+  const count = r => checks.filter(c => c.result === r).length;
+  $("tests-summary").innerHTML = checks.length ? `<strong>${checks.length} test cases</strong>: ${results.map(r => `${count(r)} ${r.toLowerCase()}`).join(", ")}` : "No data recorded.";
+  const choose = (id, values) => values.forEach(v => { const o = document.createElement("option"); o.value = o.textContent = v; $(id).appendChild(o); });
+  choose("test-result", results); choose("test-layer", [...new Set(checks.map(c => c.layer))]); choose("test-area", [...new Set(checks.map(c => c.area))]);
+  const chosen = () => {
+    const q = $("test-search").value.trim().toLowerCase();
+    return checks.filter(c => (!$("test-result").value || c.result === $("test-result").value) && (!$("test-layer").value || c.layer === $("test-layer").value) && (!$("test-area").value || c.area === $("test-area").value) && (!q || JSON.stringify(c).toLowerCase().includes(q)));
+  };
+  function renderTests() {
+    const rows = chosen();
+    $("test-count").textContent = `${rows.length} of ${checks.length} shown.`;
+    $("tests-content").innerHTML = rows.length ? table("Test cases", ["No.", "Test", "Input", "Should happen", "Result", "What happened", "Last run by"], rows.map(c => [
+      `<span id="${esc(c.id)}">${esc(c.id)}</span>`,
+      `${esc(c.check)}<br><span class="meta">${esc(c.area)} · ${esc(c.layer)}</span>`,
+      c.result === "Not run" ? "-" : esc(c.inputs), esc(c.expected),
+      `<span class="tag${c.result === "Failed" ? " fail" : c.result === "Inconclusive" ? " warn" : ""}">${esc(c.result)}</span>${(c.refs || []).map(ref => "<br>" + refLink(ref)).join("")}`,
+      esc(c.note), c.result === "Not run" ? "-" : `${esc(c.by)}<br><span class="meta">${esc(utc(c.checkedAt) === "Not recorded" ? c.checkedAt : utc(c.checkedAt))}</span>`])) : "<p>No test cases match.</p>";
+  }
+  for (const id of ["test-search", "test-result", "test-layer", "test-area"]) $(id).addEventListener(id === "test-search" ? "input" : "change", renderTests);
+  $("export-tests").addEventListener("click", () => {
+    const keys = ["id", "area", "layer", "check", "inputs", "expected", "result", "refs", "note", "by", "checkedAt"];
+    download("test-cases.csv", lib.toCsv(chosen(), keys), "text/csv;charset=utf-8");
+  });
+  renderTests();
+
+  // ---- Coverage ----
+  $("risks-list").innerHTML = bullets(list("risks").map(esc));
+  $("actions-list").innerHTML = bullets(list("actions").map(esc));
+  const layers = [...new Set(checks.map(c => c.layer))], n = (l, r) => checks.filter(c => c.layer === l && c.result === r).length;
+  $("checks-content").innerHTML = checks.length ? table("Test results by type", ["Type", ...results], layers.map(l => [esc(l), ...results.map(r => n(l, r))])) + '<p style="margin-top:10px"><a href="#tests-not-run">See what has not been tested, and why</a></p>' : none;
+  const journeys = records("journeys");
+  $("journeys-content").innerHTML = journeys.length ? `<p>${journeys.filter(j => j.status === "Assessed").length} of ${journeys.length} journeys found so far were fully checked.</p>` + table("User journeys", ["Journey", "Status", "What was covered"], journeys.map(j => [esc(j.name), esc(j.status), esc(j.source)])) : none;
+  const speed = records("performance"), limit = 2500, scale = Math.max(limit, ...speed.map(p => Number(p.maxLcpMs) || 0));
+  $("performance-content").innerHTML = speed.length ? `<p>${speed.filter(p => p.rating === "Good").length} of ${speed.length} pages were rated Good. The slowest single load showed its main content in ${(Math.max(...speed.map(p => Number(p.maxLcpMs) || 0)) / 1000).toFixed(1)} seconds; the limit for Good is 2.5. One user only, not a load test.</p><details><summary>See every page</summary><div>${table("Page speed", ["Page", "Slowest load", "Share of the 2.5 s limit", "Typical load", "Rating"], speed.map(p => [esc(p.page), esc(p.maxLcpMs) + " ms", `<div class="track" aria-hidden="true"><i style="width:${(Number(p.maxLcpMs) || 0) / scale * 100}%"></i></div>`, esc(p.medianLcpMs) + " ms", esc(p.rating)]))}</div></details>` : none;
+
+  // ---- About ----
+  const limits = list("limitations").map(esc);
+  $("limitations-list").innerHTML = bullets(limits.slice(0, 5)) + (limits.length > 5 ? `<details><summary>${limits.length - 5} more limitations</summary><div>${bullets(limits.slice(5))}</div></details>` : "");
+  $("measures-content").innerHTML = table("Measures", ["Measure", "Result", "Counted from"], Object.values(metrics).filter(m => m.kind !== "distribution").map(m => [esc(m.label), m.value === null ? "Unavailable" : m.denominator && m.kind !== "count" ? `${m.numerator} of ${m.denominator}` : esc(lib.format(m)), esc(m.value === null ? m.reason : m.denominatorDefinition)]));
+  $("executions-list").innerHTML = bullets(records("executions").map(r => `${esc(r.name)}: ${esc(r.status)}`));
+  const ledger = records("ledger");
+  $("ledger-content").innerHTML = ledger.length ? table("Agents used", ["Agent", "Job", "Result", "Limits", "Checked"], ledger.map(r => [esc(r.agent), esc(r.responsibility), esc(r.outputs), esc(r.limitations), esc(r.verification)])) : none;
+  $("decisions-content").innerHTML = bullets(records("decisions").map(r => `<strong>${esc(r.decision)}</strong><br><span class="meta">${esc(utc(r.timestamp))}. ${esc(r.reason)}</span>`));
+  $("personas-content").innerHTML = bullets(records("personas").map(r => `<strong>${esc(r.persona)}</strong>, ${esc(r.status).toLowerCase()}: ${esc(r.note)}`));
+  $("activity-list").innerHTML = bullets(records("activity").map(r => `${esc(utc(r.timestamp))}, ${esc(r.agent)}: ${esc(r.action)}`));
+
+  // ---- Views: #bugs, #tests, #coverage, #about, a finding such as #D5 or a test such as #TC-05 ----
+  function show(moveFocus) {
+    const hash = decodeURIComponent((window.location.hash || "").slice(1));
+    const target = findings.find(f => f.ref && f.ref === hash);
+    const test = checks.find(c => c.id === hash), gaps = hash === "tests-not-run";
+    const view = test || gaps ? "tests" : ["tests", "coverage", "about"].includes(hash) ? hash : "bugs";
+    for (const v of ["bugs", "tests", "coverage", "about"]) { $("view-" + v).hidden = v !== view; $("nav-" + v).ariaCurrent = v === view ? "page" : null; }
+    if (test || gaps) {
+      for (const id of ["test-search", "test-layer", "test-area"]) $(id).value = "";
+      $("test-result").value = gaps ? "Not run" : "";
+      renderTests();
+    }
+    if (test) { const row = $(test.id).closest("tr"); row.classList.add("found"); row.scrollIntoView({block:"center"}); row.tabIndex = -1; row.focus({preventScroll:true}); }
+    else if (target) {
+      group = Object.keys(groups).find(name => groups[name](target));
+      for (const id of ["search", "severity-filter", "category-filter", "feature-filter"]) $(id).value = "";
+      render();
+      const row = $(target.ref), button = row.querySelector(".bug-open");
+      toggle(button, true); row.scrollIntoView(); button.focus({preventScroll:true});
+    } else if (moveFocus) { window.scrollTo(0, 0); $("main").focus({preventScroll:true}); }
+  }
+  window.addEventListener("hashchange", () => { if (window.location.hash !== "#main") show(true); });
+  show(false);
+})();
+</script>
+</body>
+</html>
